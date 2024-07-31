@@ -47,11 +47,9 @@ public class CholeskyDecomposition {
                 s = (A[j][k] - s) / L[k][k]
                 Lrowj[k] = s
                 d = d + s * s
-                //TODO 是否需要&& 还是&
                 isspd = isspd && (A[k][j] == A[j][k])
             }
             d = A[j][j] - d
-            //TODO 是否需要&& 还是&
             isspd = isspd && (d > 0.0)
             L[j][j] = sqrt(max(d, 0.0))
             for (k in j + 1..n) {

@@ -73,7 +73,6 @@ public class SingularValueDecomposition {
                 s[k] = -s[k]
             }
             for (j in (k + 1)..n) {
-                //TODO & to &&
                 if ((k < nct) && (s[k] != 0.0)) {
                     // Apply the transformation.
                     var t: Float64 = 0.0
@@ -114,7 +113,6 @@ public class SingularValueDecomposition {
                     e[k + 1] += 1.0
                 }
                 e[k] = -e[k]
-                //TODO & to &&
                 if ((k + 1 < m) && (e[k] != 0.0)) {
                     // Apply the transformation.
                     for (i in (k + 1)..m) {
@@ -189,7 +187,6 @@ public class SingularValueDecomposition {
 
         // If required, generate V.
         for (k in (n - 1)..=0 : -1) {
-            //TODO & to &&
             if ((k < nrt) && (e[k] != 0.0)) {
                 for (j in (k + 1)..nu) {
                     var t: Float64 = 0.0
@@ -323,7 +320,6 @@ public class SingularValueDecomposition {
                     let b: Float64 = ((spm1 + sp) * (spm1 - sp) + epm1 * epm1) / 2.0
                     let c: Float64 = (sp * epm1) * (sp * epm1)
                     var shift: Float64 = 0.0
-                    //TODO | to ||
                     if ((b != 0.0) || (c != 0.0)) {
                         shift = sqrt(b * b + c)
                         if (b < 0.0) {
