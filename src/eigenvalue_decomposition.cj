@@ -368,7 +368,6 @@ public class EigenvalueDecomposition {
         // Store roots isolated by balanc and compute matrix norm
         var norm: Float64 = 0.0
         for (i in 0..nn) {
-            //TODO  | to ||
             if (i < low || i > high) {
                 d[i] = H[i][i]
                 e[i] = 0.0
@@ -691,7 +690,6 @@ public class EigenvalueDecomposition {
                             y = H[i + 1][i]
                             vr = (d[i] - p) * (d[i] - p) + e[i] * e[i] - q * q
                             vi = (d[i] - p) * 2.0 * q
-                            //TODO &转换为&&
                             if (vr == 0.0 && vi == 0.0) {
                                 vr = eps * norm * (abs(w) + abs(q) + abs(x) + abs(y) + abs(z))
                             }
@@ -721,7 +719,6 @@ public class EigenvalueDecomposition {
         }
         // Vectors of isolated roots
         for (i in 0..nn) {
-            //TODO  |暂时||
             if (i < low || i > high) {
                 for (j in i..nn) {
                     V[i][j] = H[i][j]

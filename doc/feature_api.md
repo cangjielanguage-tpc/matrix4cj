@@ -329,25 +329,25 @@ public class Matrix {
 
     /*
      * 矩阵QR分解
-     * 返回值 LUDecomposition - QR分解后的QRDecomposition
+     * 返回值 QRDecomposition - QR分解后的QRDecomposition
      */
     public func qr(): QRDecomposition
 
     /*
-     * 矩阵Cholesky分解
-     * 返回值 LUDecomposition - Cholesky分解后的SingularValueDecomposition
+     * 矩阵乔里斯基分解
+     * 返回值 CholeskyDecomposition - 乔里斯基分解后的CholeskyDecomposition
      */
-    public func chol(): SingularValueDecomposition
+    public func chol(): CholeskyDecomposition
 
     /*
      * 矩阵奇异值分解
-     * 返回值 LUDecomposition - 奇异值分解后的SingularValueDecomposition
+     * 返回值 SingularValueDecomposition - 奇异值分解后的SingularValueDecomposition
      */
     public func svd(): SingularValueDecomposition
 
     /*
      * 矩阵特征值分解
-     * 返回值 LUDecomposition - 特征值分解后的SingularValueDecomposition
+     * 返回值 EigenvalueDecomposition - 特征值分解后的EigenvalueDecomposition
      */
     public func eig(): EigenvalueDecomposition
 
