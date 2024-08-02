@@ -600,7 +600,7 @@ public class SingularValueDecomposition {
      * 返回奇异值的对角矩阵
      * 返回值 Matrix - 矩阵
      */
-    public func getS(): Matrix
+    public func getDiagonalValues(): Matrix
 
     /*
      * 矩阵L2范数计算
