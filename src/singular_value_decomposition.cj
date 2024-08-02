@@ -435,7 +435,7 @@ public class SingularValueDecomposition {
      * Return the diagonal matrix of singular values
      * @return     S
      */
-    public func getS(): Matrix {
+    public func getDiagonalValues(): Matrix {
         let X = Matrix(n, n)
         let S = X.getArray()
         for (i in 0..n) {

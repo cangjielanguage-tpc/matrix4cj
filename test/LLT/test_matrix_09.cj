@@ -54,7 +54,7 @@ public class MatrixTester09 {
         let strU2 = 0.20933734352577416
         @Assert(strU1,strU2)
         @Assert(B.getV().getArray()[0][0],0.4646675467797495)
-        @Assert(B.getS().getArray()[0][0],17.412505166808597)
+        @Assert(B.getDiagonalValues().getArray()[0][0],17.412505166808597)
     }
 
     @TestCase
