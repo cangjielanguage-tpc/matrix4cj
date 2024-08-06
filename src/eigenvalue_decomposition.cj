@@ -605,7 +605,7 @@ public class EigenvalueDecomposition {
             if (q == 0.0) {
                 var l: Int64 = n
                 H[n][n] = 1.0
-                for (i in (n - 1)..0 : -1) {
+                for (i in (n - 1)..-1 : -1) {
                     w = H[i][i] - p
                     r = 0.0
                     for (j in l..(n + 1)) {

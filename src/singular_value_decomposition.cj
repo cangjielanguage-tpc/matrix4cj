@@ -372,7 +372,7 @@ public class SingularValueDecomposition {
                         } else {
                             0.0
                         })
-                        for (i in 0..pp) {
+                        for (i in 0..pp + 1) {
                             V[i][k] = -V[i][k]
                         }
                     }
@@ -460,7 +460,7 @@ public class SingularValueDecomposition {
      * @return     max(S)/min(S)
      */
     public func cond(): Float64 {
-        return s[0] / s[min(m, n - 1)]
+        return s[0] / s[min(m, n) - 1]
     }
 
     /** 

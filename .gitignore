@@ -3,3 +3,8 @@
 target/
 cjpm.lock
 *.macrocall
+test_temp/
+test/tmp/
+test/report/
+test/log/
+ci_test/

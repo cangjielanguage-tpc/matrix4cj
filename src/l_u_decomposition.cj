@@ -199,7 +199,7 @@ public class LUDecomposition {
             throw IllegalArgumentException("Matrix row dimensions must agree.")
         }
         if (!this.isNonsingular()) {
-            throw Exception("Matrix is singular.")
+            throw Matrix4cjException("Matrix is singular.")
         }
         let nx = B.getColumnDimension()
         let Xmat = B.getMatrix(piv, 0, nx - 1)

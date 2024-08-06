@@ -1,3 +1,6 @@
+/*
+ * Copyright (c) Huawei Technologies Co., Ltd. 2024-2024. All rights resvered.
+ */
 package matrix4cj
 
 import std.math.*
@@ -89,6 +92,9 @@ public class Matrix {
      * @see        #constructWithCopy
      */
     public init(A: Array<Array<Float64>>) {
+        if (A.isEmpty()) {
+            throw IllegalArgumentException("cannot create Matrix from empty array")
+        }
         m = A.size
         n = A[0].size
         for (i in 0..m) {
@@ -140,6 +146,9 @@ public class Matrix {
      * @exception  IllegalArgumentException All rows must have the same length
      */
     public static func constructWithCopy(A: Array<Array<Float64>>): Matrix {
+        if (A.isEmpty()) {
+            throw IllegalArgumentException("cannot create Matrix from empty array")
+        }
         let m = A.size
         let n = A[0].size
         let X = Matrix(m, n)

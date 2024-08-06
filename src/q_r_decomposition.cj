@@ -159,7 +159,7 @@ public class QRDecomposition {
             throw IllegalArgumentException("Matrix row dimensions must agree.")
         }
         if (!this.isFullRank()) {
-            throw Exception("Matrix is rank deficient.")
+            throw Matrix4cjException("Matrix is rank deficient.")
         }
         let nx = B.getColumnDimension()
         let X = B.getArrayCopy()

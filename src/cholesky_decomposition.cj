@@ -86,7 +86,7 @@ public class CholeskyDecomposition {
             throw IllegalArgumentException("Matrix row dimensions must agree.")
         }
         if (!isspd) {
-            throw Exception("Matrix is not symmetric positive definite.")
+            throw Matrix4cjException("Matrix is not symmetric positive definite.")
         }
         let X: Array<Array<Float64>> = B.getArrayCopy()
         let nx: Int64 = B.getColumnDimension()

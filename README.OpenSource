@@ -1,11 +1,11 @@
 [
     {
-        "Name": " xxx",
+        "Name": "JamaJS",
         "License": " Apache License ",
-        "License File": " LICENSE ",
-        "Version Number": " v2.0 ",
-        "Owner": "xxx"
-        "Upstream URL": "https://github.com/xxx",
-        "Description": " xxx."
+        "License File": " Apache License 2.0 ",
+        "Version Number": " 1.0.3 ",
+        "Owner": "dragonfly-ai"
+        "Upstream URL": "https://github.com/dragonfly-ai/JamaJS",
+        "Description": " A javascript port of the JAMA matrix library transpiled with JSweet v2 "
     }
 ]

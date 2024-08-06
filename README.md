@@ -58,15 +58,9 @@ cjpm build
 ### 功能示例
 #### 构造和操作真实密集矩阵
 
-功能示例描述:
-
-计算矩阵的秩
-
 示例代码如下：
 
 ```cangjie
-import std.unittest.*
-import std.unittest.testmacro.*
 import matrix4cj.*
 
 main(): Int64 {
