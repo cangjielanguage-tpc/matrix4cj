@@ -51,7 +51,7 @@ public class CholeskyDecomposition {
             }
             d = A[j][j] - d
             isspd = isspd && (d > 0.0)
-            L[j][j] = sqrt(max(d, 0.0))
+            L[j][j] = sqrt(Float64.max(d, 0.0))
             for (k in j + 1..n) {
                 L[j][k] = 0.0
             }
