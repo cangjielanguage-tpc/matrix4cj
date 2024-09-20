@@ -39,7 +39,7 @@ public class EigenvalueDecomposition {
     /**Working storage for nonsymmetric algorithm*/
     private var H: Array<Array<Float64>> = Array<Array<Float64>>()
 
-    private var ort: Array<Float64> = Array<Float64>(0, item: 0.0)
+    private var ort: Array<Float64> = Array<Float64>(0, repeat: 0.0)
 
     private func tred2(): Unit {
         //  This is derived from the Algol procedures tred2 by
