@@ -35,12 +35,12 @@ import std.random.*
 <P>
 <DD>Solve a linear system A x = b and compute the residual norm, ||b - A x||.
 <P><PRE>
-      Array<Array<Float64>> = {{1.,2.,3},{4.,5.,6.},{7.,8.,10.}};
-      Matrix A = new Matrix(vals);
-      Matrix b = Matrix.random(3,1);
-      Matrix x = A.solve(b);
-      Matrix r = A.times(x).minus(b);
-      double rnorm = r.normInf();
+    let vals: Array<Array<Float64>> = [[1.0, 2.0, 3.0], [4.0, 5.0, 6.0], [7.0, 8.0, 10.0]]
+    let A: Matrix = Matrix(vals)
+    let b: Matrix = Matrix.random(3, 1)
+    let x: Matrix = A.solve(b)
+    let r: Matrix = A.times(x).minus(b)
+    let rnorm: Float64 = r.normInf()
 </PRE></DD>
 </DL>
  */
@@ -48,13 +48,13 @@ public class Matrix {
     /** Array for internal storage of elements.
      * @serial internal array storage.
      */
-    private var A: Array<Array<Float64>>
+    var A: Array<Array<Float64>>
 
     /** Row dimensions*/
-    private var m: Int64 = 0
+    var m: Int64 = 0
 
     /**column dimensions*/
-    private var n: Int64 = 0
+    var n: Int64 = 0
 
     /**
      * Construct an m-by-n matrix of zeros.
@@ -883,5 +883,60 @@ public class Matrix {
         if (B.m != m || B.n != n) {
             throw IllegalArgumentException("Matrix dimensions must agree.")
         }
+    }
+}
+
+extend Matrix <: ToString {
+    public func toString(): String {
+        let sb = StringBuilder()
+        for (row in A) {
+            for (item in row) {
+                sb.append('${item} ')
+            }
+            sb.append('\n')
+        }
+        sb.toString()
+    }
+
+    /**
+     * 转置
+     */
+    public prop T: Matrix {
+        get() {
+            transpose()
+        }
+    }
+
+    /**
+     * 求逆
+     */
+    public prop I: Matrix {
+        get() {
+            inverse()
+        }
+    }
+
+    /**
+     * 矩阵乘法
+     */
+    public operator func *(that: Matrix) {
+        this.times(that)
+    }
+
+    /**
+     * 数乘
+     */
+    public operator func *(s: Float64) {
+        this.times(s)
+    }
+}
+
+public interface MatrixMul {
+    operator func *(m: Matrix): Matrix
+}
+
+extend Float64 <: MatrixMul {
+    public operator func *(m: Matrix): Matrix {
+        m * this
     }
 }
