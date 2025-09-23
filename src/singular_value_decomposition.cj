@@ -40,9 +40,9 @@ public class SingularValueDecomposition {
      * @param Arg    Rectangular matrix
      */
     public init(Arg: Matrix) {
-        let A: Array<Array<Float64>> = Arg.getArrayCopy()
-        m = Arg.getRowDimension()
-        n = Arg.getColumnDimension()
+        let A: Matrix = Arg.clone()
+        m = Arg.rowNum
+        n = Arg.colNum
         let nu: Int64 = min(m, n)
         s = Array<Float64>(min(m + 1, n)) {_ => 0.0}
         let array_dim_generated_nu = nu
@@ -59,16 +59,16 @@ public class SingularValueDecomposition {
             if (k < nct) {
                 s[k] = 0.0
                 for (i in k..m) {
-                    s[k] = Maths.hypot(s[k], A[i][k])
+                    s[k] = Maths.hypot(s[k], A[i, k])
                 }
                 if (s[k] != 0.0) {
-                    if (A[k][k] < 0.0) {
+                    if (A[k, k] < 0.0) {
                         s[k] = -s[k]
                     }
                     for (i in k..m) {
-                        A[i][k] /= s[k]
+                        A[i, k] /= s[k]
                     }
-                    A[k][k] += 1.0
+                    A[k, k] += 1.0
                 }
                 s[k] = -s[k]
             }
@@ -77,22 +77,22 @@ public class SingularValueDecomposition {
                     // Apply the transformation.
                     var t: Float64 = 0.0
                     for (i in k..m) {
-                        t += A[i][k] * A[i][j]
+                        t += A[i, k] * A[i, j]
                     }
-                    t = -t / A[k][k]
+                    t = -t / A[k, k]
                     for (i in k..m) {
-                        A[i][j] += t * A[i][k]
+                        A[i, j] += t * A[i, k]
                     }
                 }
                 // Place the k-th row of A into e for the
                 // subsequent calculation of the row transformation.
-                e[j] = A[k][j]
+                e[j] = A[k, j]
             }
             if (k < nct) {
                 // Place the transformation in U for subsequent back
                 // multiplication.
                 for (i in k..m) {
-                    U[i][k] = A[i][k]
+                    U[i][k] = A[i, k]
                 }
             }
             if (k < nrt) {
@@ -120,13 +120,13 @@ public class SingularValueDecomposition {
                     }
                     for (j in (k + 1)..n) {
                         for (i in (k + 1)..m) {
-                            work[i] += e[j] * A[i][j]
+                            work[i] += e[j] * A[i, j]
                         }
                     }
                     for (j in (k + 1)..n) {
                         let t = -e[j] / e[k + 1]
                         for (i in (k + 1)..m) {
-                            A[i][j] += t * work[i]
+                            A[i, j] += t * work[i]
                         }
                     }
                 }
@@ -141,13 +141,13 @@ public class SingularValueDecomposition {
         // Set up the final bidiagonal matrix or order p.
         var p = min(n, m + 1)
         if (nct < n) {
-            s[nct] = A[nct][nct]
+            s[nct] = A[nct, nct]
         }
         if (m < p) {
             s[p - 1] = 0.0
         }
         if (nrt + 1 < p) {
-            e[nrt] = A[nrt][p - 1]
+            e[nrt] = A[nrt, p - 1]
         }
         e[p - 1] = 0.0
 
@@ -412,7 +412,7 @@ public class SingularValueDecomposition {
      * @return     U
      */
     public func getU(): Matrix {
-        return Matrix(U, m, min(m + 1, n))
+        return Matrix(U)
     }
 
     /** 
@@ -420,7 +420,7 @@ public class SingularValueDecomposition {
      * @return     V
      */
     public func getV(): Matrix {
-        return Matrix(V, n, n)
+        return Matrix(V)
     }
 
     /** 
@@ -437,12 +437,11 @@ public class SingularValueDecomposition {
      */
     public func getDiagonalValues(): Matrix {
         let X = Matrix(n, n)
-        let S = X.getArray()
         for (i in 0..n) {
             for (j in 0..n) {
-                S[i][j] = 0.0
+                X[i, j] = 0.0
             }
-            S[i][i] = this.s[i]
+            X[i, i] = this.s[i]
         }
         return X
     }

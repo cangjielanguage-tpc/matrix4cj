@@ -34,7 +34,7 @@ public class EigenvalueDecomposition {
     private var e: Array<Float64>
 
     /**Array for internal storage of nonsymmetric Hessenberg form*/
-    private var V: Array<Array<Float64>>
+    private var V: Matrix
 
     /**Working storage for nonsymmetric algorithm*/
     private var H: Array<Array<Float64>> = Array<Array<Float64>>()
@@ -47,7 +47,7 @@ public class EigenvalueDecomposition {
         //  Auto. Comp., Vol.ii-Linear Algebra, and the corresponding
         //  Fortran subroutine in EISPACK.
         for (j in 0..n) {
-            d[j] = V[n - 1][j]
+            d[j] = V[n - 1, j]
         }
 
         for (i in (n - 1)..0 : -1) {
@@ -60,9 +60,9 @@ public class EigenvalueDecomposition {
             if (scale == 0.0) {
                 e[i] = d[i - 1]
                 for (j in 0..i) {
-                    d[j] = V[i - 1][j]
-                    V[i][j] = 0.0
-                    V[j][i] = 0.0
+                    d[j] = V[i - 1, j]
+                    V[i, j] = 0.0
+                    V[j, i] = 0.0
                 }
             } else {
                 // Generate Householder vector.
@@ -84,13 +84,13 @@ public class EigenvalueDecomposition {
                 // Apply similarity transformation to remaining columns.
                 for (j in 0..i) {
                     f = d[j]
-                    V[j][i] = f
-                    g = e[j] + V[j][j] * f
+                    V[j, i] = f
+                    g = e[j] + V[j, j] * f
                     do {
                         var k = j + 1
                         while (k <= i - 1) {
-                            g += V[k][j] * d[k]
-                            e[k] += V[k][j] * f
+                            g += V[k, j] * d[k]
+                            e[k] += V[k, j] * f
                             k++
                         }
                     } while (false)
@@ -109,10 +109,10 @@ public class EigenvalueDecomposition {
                     f = d[j]
                     g = e[j]
                     for (k in j..(i)) {
-                        V[k][j] -= (f * e[k] + g * d[k])
+                        V[k, j] -= (f * e[k] + g * d[k])
                     }
-                    d[j] = V[i - 1][j]
-                    V[i][j] = 0.0
+                    d[j] = V[i - 1, j]
+                    V[i, j] = 0.0
                 }
             }
             d[i] = h
@@ -120,32 +120,32 @@ public class EigenvalueDecomposition {
 
         // Accumulate transformations.
         for (i in 0..(n - 1)) {
-            V[n - 1][i] = V[i][i]
-            V[i][i] = 1.0
+            V[n - 1, i] = V[i, i]
+            V[i, i] = 1.0
             let h = d[i + 1]
             if (h != 0.0) {
                 for (k in 0..(i + 1)) {
-                    d[k] = V[k][i + 1] / h
+                    d[k] = V[k, i + 1] / h
                 }
                 for (j in 0..i + 1) {
                     var g = 0.0
                     for (k in 0..(i + 1)) {
-                        g += V[k][i + 1] * V[k][j]
+                        g += V[k, i + 1] * V[k, j]
                     }
                     for (k in 0..(i + 1)) {
-                        V[k][j] -= g * d[k]
+                        V[k, j] -= g * d[k]
                     }
                 }
             }
             for (k in 0..(i + 1)) {
-                V[k][i + 1] = 0.0
+                V[k, i + 1] = 0.0
             }
         }
         for (j in 0..n) {
-            d[j] = V[n - 1][j]
-            V[n - 1][j] = 0.0
+            d[j] = V[n - 1, j]
+            V[n - 1, j] = 0.0
         }
-        V[n - 1][n - 1] = 1.0
+        V[n - 1, n - 1] = 1.0
         e[0] = 0.0
     }
 
@@ -209,9 +209,9 @@ public class EigenvalueDecomposition {
                         p = c * d[i] - s * g
                         d[i + 1] = h + s * (c * g + s * d[i])
                         for (k in 0..n) {
-                            h = V[k][i + 1]
-                            V[k][i + 1] = s * V[k][i] + c * h
-                            V[k][i] = c * V[k][i] - s * h
+                            h = V[k, i + 1]
+                            V[k, i + 1] = s * V[k, i] + c * h
+                            V[k, i] = c * V[k, i] - s * h
                         }
                     }
                     p = -s * s2 * c3 * el1 * e[l] / dl1
@@ -237,9 +237,9 @@ public class EigenvalueDecomposition {
                 d[k] = d[i]
                 d[i] = p
                 for (j in 0..n) {
-                    p = V[j][i]
-                    V[j][i] = V[j][k]
-                    V[j][k] = p
+                    p = V[j, i]
+                    V[j, i] = V[j, k]
+                    V[j, k] = p
                 }
             }
         }
@@ -296,7 +296,7 @@ public class EigenvalueDecomposition {
         }
         for (i in 0..n) {
             for (j in 0..n) {
-                V[i][j] = (if (i == j) {
+                V[i, j] = (if (i == j) {
                     1.0
                 } else {
                     0.0
@@ -311,11 +311,11 @@ public class EigenvalueDecomposition {
                 for (j in m..(high + 1)) {
                     var g: Float64 = 0.0
                     for (i in m..(high + 1)) {
-                        g += ort[i] * V[i][j]
+                        g += ort[i] * V[i, j]
                     }
                     g = (g / ort[m]) / H[m][m - 1]
                     for (i in m..(high + 1)) {
-                        V[i][j] += g * ort[i]
+                        V[i, j] += g * ort[i]
                     }
                 }
             }
@@ -444,9 +444,9 @@ public class EigenvalueDecomposition {
                     }
                     // Accumulate transformations
                     for (i in low..(high + 1)) {
-                        z = V[i][n - 1]
-                        V[i][n - 1] = q * z + p * V[i][n]
-                        V[i][n] = q * V[i][n] - p * z
+                        z = V[i, n - 1]
+                        V[i, n - 1] = q * z + p * V[i, n]
+                        V[i, n] = q * V[i, n] - p * z
                     }
                 // Complex pair
                 } else {
@@ -582,13 +582,13 @@ public class EigenvalueDecomposition {
                         }
                         // Accumulate transformations
                         for (i in low..(high + 1)) {
-                            p = x * V[i][k] + y * V[i][k + 1]
+                            p = x * V[i, k] + y * V[i, k + 1]
                             if (notlast) {
-                                p = p + z * V[i][k + 2]
-                                V[i][k + 2] = V[i][k + 2] - p * r
+                                p = p + z * V[i, k + 2]
+                                V[i, k + 2] = V[i, k + 2] - p * r
                             }
-                            V[i][k] = V[i][k] - p
-                            V[i][k + 1] = V[i][k + 1] - p * q
+                            V[i, k] = V[i, k] - p
+                            V[i, k + 1] = V[i, k + 1] - p * q
                         }
                     }
                 }
@@ -721,7 +721,7 @@ public class EigenvalueDecomposition {
         for (i in 0..nn) {
             if (i < low || i > high) {
                 for (j in i..nn) {
-                    V[i][j] = H[i][j]
+                    V[i, j] = H[i][j]
                 }
             }
         }
@@ -730,9 +730,9 @@ public class EigenvalueDecomposition {
             for (i in low..(high + 1)) {
                 z = 0.0
                 for (k in low..=min(j, high)) {
-                    z = z + V[i][k] * H[k][j]
+                    z = z + V[i, k] * H[k][j]
                 }
-                V[i][j] = z
+                V[i, j] = z
             }
         }
     }
@@ -743,23 +743,21 @@ public class EigenvalueDecomposition {
      * @param Arg    Square matrix
      */
     public init(Arg: Matrix) {
-        let A = Arg.getArray()
-        n = Arg.getColumnDimension()
-        let array_dim_generated_n = n
-        V = Array<Array<Float64>>(array_dim_generated_n) {_ => Array<Float64>(array_dim_generated_n) {_ => 0.0}}
+        n = Arg.colNum
+        V = Matrix(n, n)
         d = Array<Float64>(n) {_ => 0.0}
         e = Array<Float64>(n) {_ => 0.0}
         issymmetric = true
 
         for (j in 0..n where issymmetric) {
             for (i in 0..n where issymmetric) {
-                issymmetric = (A[i][j] == A[j][i])
+                issymmetric = (Arg[i, j] == Arg[j, i])
             }
         }
         if (issymmetric) {
             for (i in 0..n) {
                 for (j in 0..n) {
-                    V[i][j] = A[i][j]
+                    V[i, j] = Arg[i, j]
                 }
             }
             // Tridiagonalize.
@@ -772,7 +770,7 @@ public class EigenvalueDecomposition {
             ort = Array<Float64>(n) {_ => 0.0}
             for (j in 0..n) {
                     for (i in 0..n) {
-                            H[i][j] = A[i][j]
+                            H[i][j] = Arg[i, j]
                         }
                 }
             // Reduce to Hessenberg form.
@@ -787,7 +785,7 @@ public class EigenvalueDecomposition {
      * @return     V
      */
     public func getV(): Matrix {
-        return Matrix(V, n, n)
+        return V
     }
 
     /** 
@@ -811,17 +809,13 @@ public class EigenvalueDecomposition {
      * @return     D
      */
     public func getD(): Matrix {
-        let X = Matrix(n, n)
-        let D = X.getArray()
+        let X = Matrix(n, n, value: 0.0)
         for (i in 0..n){
-            for (j in 0..n) {
-                D[i][j] = 0.0
-            }
-            D[i][i] = d[i]
+            X[i, i] = d[i]
             if (e[i] > 0.0) {
-                D[i][i + 1] = e[i]
+                X[i, i + 1] = e[i]
             } else if (e[i] < 0.0) {
-                D[i][i - 1] = e[i]
+                X[i, i - 1] = e[i]
             }
         }
         return X
