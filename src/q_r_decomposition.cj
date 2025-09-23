@@ -17,7 +17,7 @@ package matrix4cj
  */
 public class QRDecomposition {
     /** Array for internal storage of decomposition*/
-    private var QR: Array<Array<Float64>>
+    private var QR: Matrix
 
     /**column dimension*/
     private var m: Int64 = 0
@@ -34,31 +34,31 @@ public class QRDecomposition {
      * @param A    Rectangular matrix
      */
     public init(A: Matrix) {
-        QR = A.getArrayCopy()
-        m = A.getRowDimension()
-        n = A.getColumnDimension()
+        QR = A.clone()
+        m = A.rowNum
+        n = A.colNum
         Rdiag = Array<Float64>(n) {_ => 0.0}
         for (k in 0..n) {
             var nrm = 0.0
             for (i in k..m) {
-                nrm = Maths.hypot(nrm, QR[i][k])
+                nrm = Maths.hypot(nrm, QR[i, k])
             }
             if (nrm != 0.0) {
-                if (QR[k][k] < 0.0) {
+                if (QR[k, k] < 0.0) {
                     nrm = -nrm
                 }
                 for (i in k..m) {
-                    QR[i][k] /= nrm
+                    QR[i, k] /= nrm
                 }
-                QR[k][k] += 1.0
+                QR[k, k] += 1.0
                 for (j in k + 1..n) {
                     var s = 0.0
                     for (i in k..m) {
-                        s += QR[i][k] * QR[i][j]
+                        s += QR[i, k] * QR[i, j]
                     }
-                    s = -s / QR[k][k]
+                    s = -s / QR[k, k]
                     for (i in k..m) {
-                        QR[i][j] += s * QR[i][k]
+                        QR[i, j] += s * QR[i, k]
                     }
                 }
             }
@@ -85,13 +85,12 @@ public class QRDecomposition {
      */
     public func getH(): Matrix {
         let X = Matrix(m, n)
-        let H = X.getArray()
         for (i in 0..m) {
             for (j in 0..n) {
                 if (i >= j) {
-                    H[i][j] = QR[i][j]
+                    X[i, j] = QR[i, j]
                 } else {
-                    H[i][j] = 0.0
+                    X[i, j] = 0.0
                 }
             }
         }
@@ -104,15 +103,14 @@ public class QRDecomposition {
      */
     public func getR(): Matrix {
         let X = Matrix(n, n)
-        let R = X.getArray()
         for (i in 0..n) {
             for (j in 0..n) {
                 if (i < j) {
-                    R[i][j] = QR[i][j]
+                    X[i, j] = QR[i, j]
                 } else if (i == j) {
-                    R[i][j] = Rdiag[i]
+                    X[i, j] = Rdiag[i]
                 } else {
-                    R[i][j] = 0.0
+                    X[i, j] = 0.0
                 }
             }
         }
@@ -125,21 +123,20 @@ public class QRDecomposition {
      */
     public func getQ(): Matrix {
         let X: Matrix = Matrix(m, n)
-        let Q: Array<Array<Float64>> = X.getArray()
         for (k in (n - 1)..=0 : -1) {
             for (i in 0..m) {
-                Q[i][k] = 0.0
+                X[i, k] = 0.0
             }
-            Q[k][k] = 1.0
+            X[k, k] = 1.0
             for (j in k..n) {
-                if (QR[k][k] != 0.0) {
+                if (QR[k, k] != 0.0) {
                     var s: Float64 = 0.0
                     for (i in k..m) {
-                        s += QR[i][k] * Q[i][j]
+                        s += QR[i, k] * X[i, j]
                     }
-                    s = -s / QR[k][k]
+                    s = -s / QR[k, k]
                     for (i in k..m) {
-                        Q[i][j] += s * QR[i][k]
+                        X[i, j] += s * QR[i, k]
                     }
                 }
             }
@@ -155,36 +152,36 @@ public class QRDecomposition {
      * @exception  RuntimeException  Matrix is rank deficient.
      */
     public func solve(B: Matrix): Matrix {
-        if (B.getRowDimension() != m) {
+        if (B.rowNum != m) {
             throw IllegalArgumentException("Matrix row dimensions must agree.")
         }
         if (!this.isFullRank()) {
             throw Matrix4cjException("Matrix is rank deficient.")
         }
-        let nx = B.getColumnDimension()
-        let X = B.getArrayCopy()
+        let nx = B.colNum
+        let X = B.clone()
         for (k in 0..n) {
             for (j in 0..nx) {
                 var s: Float64 = 0.0
                 for (i in k..m) {
-                    s += QR[i][k] * X[i][j]
+                    s += QR[i, k] * X[i, j]
                 }
-                s = -s / QR[k][k]
+                s = -s / QR[k, k]
                 for (i in k..m) {
-                    X[i][j] += s * QR[i][k]
+                    X[i, j] += s * QR[i, k]
                 }
             }
         }
         for (k in (n - 1)..=0 : -1) {
             for (j in 0..nx) {
-                X[k][j] /= Rdiag[k]
+                X[k, j] /= Rdiag[k]
             }
             for (i in 0..k) {
                 for (j in 0..nx) {
-                    X[i][j] -= X[k][j] * QR[i][k]
+                    X[i, j] -= X[k, j] * QR[i, k]
                 }
             }
         }
-        return (Matrix(X, n, nx).getMatrix(0, n - 1, 0, nx - 1))
+        return X[0..n, 0..nx] 
     }
 }

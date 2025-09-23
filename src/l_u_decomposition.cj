@@ -18,7 +18,7 @@ import std.math.*
  */
 public class LUDecomposition {
     /** Array for internal storage of decomposition. */
-    private var LU: Array<Array<Float64>>
+    private var LU: Matrix
 
     /**column dimension*/
     private var m: Int64 = 0
@@ -37,33 +37,31 @@ public class LUDecomposition {
      * @param  A Rectangular matrix
      */
     public init(A: Matrix) {
-        LU = A.getArrayCopy()
-        m = A.getRowDimension()
-        n = A.getColumnDimension()
+        LU = A.clone()
+        m = A.rowNum
+        n = A.colNum
         piv = Array<Int64>(m) {_ => 0}
         for (i in 0..m) {
             piv[i] = i
         }
         pivsign = 1
-        var LUrowi: Array<Float64>
         let LUcolj = Array<Float64>(m) {_ => 0.0}
         // Outer loop.
         for (j in 0..n) {
             // Make a copy of the j-th column to localize references.
             for (i in 0..m) {
-                LUcolj[i] = LU[i][j]
+                LUcolj[i] = LU[i, j]
             }
             // Apply previous transformations.
             for (i in 0..m) {
-                LUrowi = LU[i]
                 // Most of the time is spent in the following dot product.
                 let kmax = min(i, j)
                 var s: Float64 = 0.0
                 for (k in 0..kmax) {
-                    s += LUrowi[k] * LUcolj[k]
+                    s += LU[i, k] * LUcolj[k]
                 }
                 LUcolj[i] = LUcolj[i] - s
-                LUrowi[j] = LUcolj[i]
+                LU[i, j] = LUcolj[i]
             }
             // Find pivot and exchange if necessary.
             var p = j
@@ -74,9 +72,9 @@ public class LUDecomposition {
             }
             if (p != j) {
                 for (k in 0..n) {
-                    let t = LU[p][k]
-                    LU[p][k] = LU[j][k]
-                    LU[j][k] = t
+                    let t = LU[p, k]
+                    LU[p, k] = LU[j, k]
+                    LU[j, k] = t
                 }
                 let k: Int64 = piv[p]
                 piv[p] = piv[j]
@@ -85,9 +83,9 @@ public class LUDecomposition {
             }
             // Compute multipliers.
             if (j < m) {
-                if (LU[j][j] != 0.0) {
+                if (LU[j, j] != 0.0) {
                     for (i in (j + 1)..m) {
-                        LU[i][j] /= LU[j][j]
+                        LU[i, j] /= LU[j, j]
                     }
                 }
             }
@@ -100,7 +98,7 @@ public class LUDecomposition {
      */
     public func isNonsingular(): Bool {
         for (j in 0..n) {
-            if (LU[j][j] == 0.0) {
+            if (LU[j, j] == 0.0) {
                 return false
             }
         }
@@ -112,16 +110,13 @@ public class LUDecomposition {
      * @return     L
      */
     public func getL(): Matrix {
-        let X = Matrix(m, n)
-        let L = X.getArray()
+        let X = Matrix(m, n, value: 0.0)
         for (i in 0..m) {
             for (j in 0..n) {
                 if (i > j) {
-                    L[i][j] = LU[i][j]
+                    X[i, j] = LU[i, j]
                 } else if (i == j) {
-                    L[i][j] = 1.0
-                } else {
-                    L[i][j] = 0.0
+                    X[i, j] = 1.0
                 }
             }
         }
@@ -133,14 +128,11 @@ public class LUDecomposition {
      * @return     U
      */
     public func getU(): Matrix {
-        let X = Matrix(n, n)
-        let U = X.getArray()
+        let X = Matrix(n, n, value: 0.0)
         for (i in 0..n) {
             for (j in 0..n) {
                 if (i <= j) {
-                    U[i][j] = LU[i][j]
-                } else {
-                    U[i][j] = 0.0
+                    X[i, j] = LU[i, j]
                 }
             }
         }
@@ -182,7 +174,7 @@ public class LUDecomposition {
         }
         var d = Float64(pivsign)
         for (j in 0..n) {
-            d *= LU[j][j]
+            d *= LU[j, j]
         }
         return d
     }
@@ -195,29 +187,29 @@ public class LUDecomposition {
      * @exception  RuntimeException  Matrix is singular.
      */
     public func solve(B: Matrix): Matrix {
-        if (B.getRowDimension() != m) {
+        if (B.rowNum != m) {
             throw IllegalArgumentException("Matrix row dimensions must agree.")
         }
         if (!this.isNonsingular()) {
             throw Matrix4cjException("Matrix is singular.")
         }
-        let nx = B.getColumnDimension()
-        let Xmat = B.getMatrix(piv, 0, nx - 1)
-        let X = Xmat.getArray()
+        let nx = B.colNum
+
+        let Xmat = B[piv, 0..nx]
         for (k in 0..n) {
             for (i in (k + 1)..n) {
                 for (j in 0..nx) {
-                    X[i][j] -= X[k][j] * LU[i][k]
+                    Xmat[i, j] -= Xmat[k, j] * LU[i, k]
                 }
             }
         }
         for (k in (n - 1)..=0 : -1) {
             for (j in 0..nx) {
-                X[k][j] /= LU[k][k]
+                Xmat[k, j] /= LU[k, k]
             }
             for (i in 0..k) {
                 for (j in 0..nx) {
-                    X[i][j] -= X[k][j] * LU[i][k]
+                    Xmat[i, j] -= Xmat[k, j] * LU[i, k]
                 }
             }
         }
