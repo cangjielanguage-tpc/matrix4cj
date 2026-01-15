@@ -1,7 +1,7 @@
 // 3rd_party_lib:matrix4cj/target/matrix4cj
 // 3rd_party_lib_ohos:matrix4cj/target/aarch64-linux-ohos/matrix4cj
 
-import matrix4cj.*
+import cangjie_tpc::matrix4cj.*
 import std.math.*
 
 @Test

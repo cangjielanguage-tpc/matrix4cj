@@ -4,7 +4,7 @@
 import std.unittest.*
 import std.unittest.testmacro.*
 import std.math.*
-import matrix4cj.*
+import cangjie_tpc::matrix4cj.*
 
 @Test
 public class MatrixTester01 {

@@ -1,7 +1,7 @@
 // 3rd_party_lib:matrix4cj/target/matrix4cj
 // 3rd_party_lib_ohos:matrix4cj/target/aarch64-linux-ohos/matrix4cj
 
-import matrix4cj.*
+import cangjie_tpc::matrix4cj.*
 import std.math.*
 
 @Test
@@ -33,7 +33,10 @@ public class TestMatrix {
             ]
         )
         var re = matrix01.cond()
-        @Assert(re,78.62108037257546)
+        println("re=${re}")
+        let result_value:Float64 = 78.62108037257546
+        println("result_value=${result_value}")
+        @Assert(re,result_value)
     }
     @TestCase
     func L0_Test_Matrix_cond_02(): Unit {

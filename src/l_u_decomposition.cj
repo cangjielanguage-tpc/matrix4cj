@@ -1,7 +1,7 @@
 /*
  * Copyright (c) Huawei Technologies Co., Ltd. 2024-2024. All rights reserved.
  */
-package matrix4cj
+package cangjie_tpc::matrix4cj
 
 import std.math.*
 

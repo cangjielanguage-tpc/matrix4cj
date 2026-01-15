@@ -3,7 +3,7 @@
 
 import std.unittest.*
 import std.unittest.testmacro.*
-import matrix4cj.*
+import cangjie_tpc::matrix4cj.*
 
 main(): Int64 {
     let tester = MatrixTester09()

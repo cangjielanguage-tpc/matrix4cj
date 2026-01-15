@@ -3,7 +3,7 @@
 
 import std.unittest.*
 import std.unittest.testmacro.*
-import matrix4cj.*
+import cangjie_tpc::matrix4cj.*
 
 @Test
 func Matrix_ext(): Unit {
