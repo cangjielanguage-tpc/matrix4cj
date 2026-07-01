@@ -7,6 +7,7 @@ import std.unittest.*
 import std.unittest.testmacro.*
 import std.math.*
 import matrix4cj.*
+import std.convert.*
 
 @Test
 public class MatrixTester01 {
@@ -35,8 +36,8 @@ public class MatrixTester01 {
     func fix_issue14(): Unit {
         var A_Matrix = Matrix([[1.0, 2.0, 3.0], [4.0, 5.0, 6.0]])
         var A_Matrix_SVD = SingularValueDecomposition(A_Matrix)
-        var cond = A_Matrix_SVD.cond()
-        @Assert(cond == 12.302245504069207)
+        var cond = A_Matrix_SVD.cond().format("2.15")
+        @Assert(cond, "12.302245504069207")
     }
 
     @TestCase

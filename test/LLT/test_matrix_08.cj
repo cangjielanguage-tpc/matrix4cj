@@ -6,6 +6,7 @@ package matrix4cj.tests.LLT
 import std.unittest.*
 import std.unittest.testmacro.*
 import matrix4cj.*
+import std.convert.*
 
 @Test
 public class MatrixTester08 {
@@ -118,6 +119,6 @@ public class MatrixTester08 {
         B.isFullRank()
         @Assert(B.isFullRank(), true)
         var c = B.solve(C)
-        @Assert(c[0, 0], -0.06628901603126944)
+        @Assert(c[0, 0].format("1.17"), "-0.06628901603126944")
     }
 }

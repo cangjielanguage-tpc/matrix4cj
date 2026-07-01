@@ -6,6 +6,7 @@ package matrix4cj.tests.LLT
 import std.unittest.*
 import std.unittest.testmacro.*
 import matrix4cj.*
+import std.convert.*
 
 @Test
 public class MatrixTester09 {
@@ -63,8 +64,8 @@ public class MatrixTester09 {
         var C = Matrix(array2);
         A = Matrix(array)
         var B = A.eig()
-        @Assert(B.getD()[0, 0],16.707493316124744)
-        @Assert(B.getV()[0, 0],0.2235133577278517)
+        @Assert((B.getD()[0, 0]).format("2.15"), "16.707493316124744")
+        @Assert((B.getV()[0, 0]).format("1.16"), "0.2235133577278517")
     }
 
     @TestCase
@@ -77,8 +78,8 @@ public class MatrixTester09 {
         var C = Matrix(array2);
         A = Matrix(array)
         var B = A.eig()
-        @Assert(B.getD()[1, 0],0.0)
-        @Assert(B.getV()[0, 1],-0.6061854035175558)
+        @Assert(B.getD()[1, 0], 0.0)
+        @Assert((B.getV()[0, 1]).format("1.16"), "-0.6061854035175558")
     }
 
     @TestCase
