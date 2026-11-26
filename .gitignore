@@ -8,3 +8,4 @@ test/tmp/
 test/report/
 test/log/
 ci_test/
+benchmark/

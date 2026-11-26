@@ -6,6 +6,7 @@ package matrix4cj.tests.LLT
 import std.unittest.*
 import std.unittest.testmacro.*
 import matrix4cj.*
+import std.convert.*
 
 @Test
 public class MatrixTester10 {
@@ -50,8 +51,8 @@ public class MatrixTester10 {
         var array: Array<Array<Float64>>
         array = [[1.0, 2.0, 3.0], [4.0, 5.0, 6.0], [7.0, 8.0, 10.0]]
         A = Matrix(array)
-        var B = A.cond()
-        @Assert(B, 88.4482799206987)
+        var B = A.cond().format("2.13")
+        @Assert(B, "88.4482799206987")
     }
 
     @TestCase

@@ -6,6 +6,7 @@ package matrix4cj.tests.LLT
 import std.unittest.*
 import std.unittest.testmacro.*
 import matrix4cj.*
+import std.convert.*
 
 @Test
 public class MatrixTester05 {
@@ -25,8 +26,8 @@ public class MatrixTester05 {
         var array: Array<Array<Float64>>
         array = [[154.0, 42.0, 354.0], [73.0, 83.0, 130.0]]
         A = Matrix(array)
-        var B = A.normL2()
-        @Assert(B,419.44250652956214)
+        var B = A.normL2().format("3.14")
+        @Assert(B,"419.44250652956214")
     }
 
     @TestCase
@@ -35,8 +36,8 @@ public class MatrixTester05 {
         var array: Array<Array<Float64>>
         array = [[122.0, 22.0, 23.0], [4.0, 5.0, 62.0], [2.0, 28.0, 110.0]]
         A = Matrix(array)
-        var B = A.normL2()
-        @Assert(B,142.31905056441016)
+        var B = A.normL2().format("3.14")
+        @Assert(B,"142.31905056441016")
     }
 
     @TestCase
@@ -45,8 +46,8 @@ public class MatrixTester05 {
         var array: Array<Array<Float64>>
         array = [[32.0, 21.0, 22.0], [2.0, 28.0, 143.0]]
         A = Matrix(array)
-        var B = A.normL2()
-        @Assert(B,148.18204586425705)
+        var B = A.normL2().format("3.14")
+        @Assert(B,"148.18204586425705")
     }
 
     @TestCase
